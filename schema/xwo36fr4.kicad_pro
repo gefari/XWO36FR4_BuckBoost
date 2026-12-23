@@ -662,16 +662,16 @@
       {
         "filename": "xwo36fr4.kicad_sch",
         "name": "xwo36fr4",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "a7d1f4be-4fce-4885-9eb2-c11c4f362b50"
       }
     ],
-    "used_designators": "",
+    "used_designators": "B3,C3-4,C7,J1-2,R5,SW4",
     "variants": []
   },
   "sheets": [
     [
       "a7d1f4be-4fce-4885-9eb2-c11c4f362b50",
-      "Root"
+      "xwo36fr4"
     ]
   ],
   "text_variables": {},

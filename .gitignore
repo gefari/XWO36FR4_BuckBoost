@@ -4,6 +4,7 @@ fp-info-cache
 
 # KiCad backups, autosaves and lock files
 *-backups/
+.history/
 *.kicad_sch-bak
 *.kicad_pcb-bak
 *.bak

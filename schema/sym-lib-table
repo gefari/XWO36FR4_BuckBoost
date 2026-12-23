@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "xwo36fr4")(type "KiCad")(uri "${KIPRJMOD}/xwo36fr4.kicad_sym")(options "")(descr "Project symbols"))
+)

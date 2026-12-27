@@ -2818,6 +2818,17 @@
 		)
 		(uuid "b87424de-1fa2-4046-a87a-1d7fe2213313")
 	)
+	(text "U2A OUT = Vsense + 1/(Req * C4) * integral(Vsense - Vref) dt\n--------------------\nIntegrating error amplifier (within its output swing)\nAt DC: U2A OUT = Aol * (Vsense - Vref)\n\nx = SW3 wiper position (0 = GND, 1 = R3 end)\nRa = (x * SW3) || SW2\nVref = 5 V * Ra / (Ra + R3 + (1 - x) * SW3)\nReq = Ra || (R3 + (1 - x) * SW3)\n\nI(limit) = Vref / R9\nAt the limit: U2A OUT = 1.23 V + VF(B1) = about 3.1 V"
+		(exclude_from_sim no)
+		(at 134.62 137.16 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f0e084d1-ace6-44e0-8a2a-40b16ae82bce")
+	)
 	(text "U2B OUT = Aol * (Vref * SW2b / 100k - I(output) * R9)\n--------------------\nVref = U2A pin 2 (set by SW3)\nSW2b = SW2 resistance from wiper to GND\nU2B has no feedback: it works as a comparator.\n\nI(threshold) = I(limit) * SW2b / 100k\nI(output) < I(threshold): U2B OUT high (about 3.5 V), B on\nI(output) > I(threshold): U2B OUT low (about 0 V), B2 on"
 		(exclude_from_sim no)
 		(at 205.74 134.62 0)

@@ -2818,6 +2818,17 @@
 		)
 		(uuid "b87424de-1fa2-4046-a87a-1d7fe2213313")
 	)
+	(text "U2B OUT = Aol * (Vref * SW2b / 100k - I(output) * R9)\n--------------------\nVref = U2A pin 2 (set by SW3)\nSW2b = SW2 resistance from wiper to GND\nU2B has no feedback: it works as a comparator.\n\nI(threshold) = I(limit) * SW2b / 100k\nI(output) < I(threshold): U2B OUT high (about 3.5 V), B on\nI(output) > I(threshold): U2B OUT low (about 0 V), B2 on"
+		(exclude_from_sim no)
+		(at 205.74 134.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "edfc3811-6155-4bc7-b322-b63f74d4b5e6")
+	)
 	(text "B (blue LED) \ncharged \nindicator"
 		(exclude_from_sim no)
 		(at 245.364 111.506 0)

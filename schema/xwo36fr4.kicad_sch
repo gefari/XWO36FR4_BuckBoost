@@ -2725,17 +2725,18 @@
 	)
 	(text "STEP UP\nVout=1.23(1+R7/R8) V\nVout=1.23(1+10000/470) V\nVout=1.23(1+21.28) V\nVout=1.23(22.28) V\nVout=27.40 V"
 		(exclude_from_sim no)
-		(at 95.758 51.308 0)
+		(at 86.868 51.562 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
+			(justify left)
 		)
 		(uuid "2aca4d74-e9aa-45e9-b567-e4035f971984")
 	)
-	(text "B1 (red LED) \nconstant current indicator"
+	(text "B1 (red LED) \nVred forward = 1.9V\nconstant current \nindicator"
 		(exclude_from_sim no)
-		(at 188.468 64.262 0)
+		(at 188.214 63.246 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2746,7 +2747,7 @@
 	)
 	(text "U2A: current limits"
 		(exclude_from_sim no)
-		(at 179.578 100.584 0)
+		(at 181.61 100.584 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2754,9 +2755,9 @@
 		)
 		(uuid "6570949c-f276-4218-9b4f-4d4b6e08415c")
 	)
-	(text "R3 (470k) and SW3 (10k) divide the 5 V down to about 0-95 mV, \nincluding SW2's loading. \nThat gives a limit of 0 to about 6.3 A: \nI_limit = V_setpoint / 0.015."
+	(text "R3 (470k) and SW3 (10k) \ndivide the 5 V down to about 0-95 mV, \nincluding SW2's loading. \nThat gives a limit of 0 to about 6.3 A: \nI_limit = V_setpoint / 0.015."
 		(exclude_from_sim no)
-		(at 112.776 110.49 0)
+		(at 109.22 109.728 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2775,6 +2776,17 @@
 		)
 		(uuid "8ec1622c-088f-4782-95b5-3986a8f08bd7")
 	)
+	(text "Vsense = I(output) * R9"
+		(exclude_from_sim no)
+		(at 164.338 85.852 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "939d2a70-007d-4ae4-8afe-c068b5fc5b43")
+	)
 	(text "CFF: Feedforward capacitor \n(to be added)"
 		(exclude_from_sim no)
 		(at 180.848 47.752 0)
@@ -2787,7 +2799,7 @@
 	)
 	(text "SW 3: SETS \nthe OUTPUT \ncurrent limits"
 		(exclude_from_sim no)
-		(at 149.606 102.616 0)
+		(at 150.622 110.998 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2795,17 +2807,6 @@
 			(justify left)
 		)
 		(uuid "b284cde7-d459-4a15-a0f9-40f1da11c24f")
-	)
-	(text "- Below the limit: \nthe output is low, so B1 is off and blocks. \nU1 regulates voltage normally, as set by SW1.\n\n- At the limit: \nthe output rises and pushes current through B1 into the feedback node. \nU1 sees its feedback go above 1.23 V and lowers \nthe output voltage until the current holds at the setpoint.\n\nB1 acts as both the constant-current indicator and the diode \nthat lets U2A only reduce the output, never raise it. \nC4 slows this loop to keep it stable."
-		(exclude_from_sim no)
-		(at 112.522 132.334 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "b824d574-aa8b-4dc0-814c-7b11f9ebcce2")
 	)
 	(text "U2B: LED driver"
 		(exclude_from_sim no)
@@ -2828,9 +2829,20 @@
 		)
 		(uuid "d2e0f4b3-bfbe-42f7-a8ed-3d2adb309011")
 	)
-	(text "SW 1: Sets \nthe OUTPUT Voltage\nVout=1.23(1+RSW1/R2) \n1) RSW1 = 0\nVout=1.23(1+RSW1/R2)= 1.23 * 1 = 1.23 V\n2) RSW1 = 10K\nVout=1.23(1+10K/470)\nVout=1.23(1+10000/470)\nVout=1.23(1+21.28) V\nVout=1.23(22.28) V\nVout=27.40 V"
+	(text "I(output) = I(limit)\n--------------------\nU2A OUT rises, and pushes current into U1 FEEDBACK.\nU1 sees its U1 FEEDBACK go above 1.23\nand lowers the OUT + voltage until the currents holds at the setpoint "
 		(exclude_from_sim no)
-		(at 201.168 25.908 0)
+		(at 252.222 71.628 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e4800c97-155b-4526-ae0e-f441d431fd63")
+	)
+	(text "SW 1: Sets the OUTPUT Voltage\n(OUT+) Vout=1.23(1+RSW1/R2) \n1) RSW1 = 0\nVout=1.23(1+RSW1/R2)= 1.23 * 1 = 1.23 V\n2) RSW1 = 10K\nVout=1.23(1+10K/470)\nVout=1.23(1+10000/470)\nVout=1.23(1+21.28) V\nVout=1.23(22.28) V\nVout=27.40 V"
+		(exclude_from_sim no)
+		(at 189.992 25.908 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2838,6 +2850,23 @@
 			(justify left)
 		)
 		(uuid "ea95cdca-cec0-45eb-adb4-96341f7e5466")
+	)
+	(text "I(output) < I(limit)\n--------------------\nU2A OUT about 0 V\nB1 Status: OFF\nU1 regulates voltage normally, as set by SW1."
+		(exclude_from_sim no)
+		(at 205.74 71.628 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fb4c2121-5ad9-4557-b1cc-861a96a2ce98")
+	)
+	(junction
+		(at 171.45 90.17)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "02c5163e-9ec6-48e3-90bf-a844fc87f4bb")
 	)
 	(junction
 		(at 153.67 53.34)
@@ -2912,12 +2941,6 @@
 		(uuid "3c659000-33c6-4026-920f-fab2290a93c1")
 	)
 	(junction
-		(at 200.66 53.34)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3ccee7d8-a911-44de-ab10-dc0c4e44ab54")
-	)
-	(junction
 		(at 156.21 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2936,6 +2959,12 @@
 		(uuid "454cc961-afa6-4ec3-a608-e9327866e161")
 	)
 	(junction
+		(at 156.21 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "49ad3bde-d9f8-4b0d-8951-49e266602857")
+	)
+	(junction
 		(at 143.51 44.45)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2946,12 +2975,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6cf29191-f0ce-4841-9603-0cd41049271e")
-	)
-	(junction
-		(at 167.64 95.25)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6e91d87b-a695-47e3-8dd4-7996c4994137")
 	)
 	(junction
 		(at 130.81 53.34)
@@ -2976,12 +2999,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7dc96361-8c79-421f-9e4c-39b6f04a7d95")
-	)
-	(junction
-		(at 152.4 39.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "852857cf-abb9-409f-af0b-e59c67ffc563")
 	)
 	(junction
 		(at 38.1 48.26)
@@ -3014,6 +3031,18 @@
 		(uuid "9ec48fbf-d9a7-4456-aead-c2740348e5be")
 	)
 	(junction
+		(at 166.37 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b6fa29a9-aa2a-4b29-aea1-4f8e47711565")
+	)
+	(junction
+		(at 171.45 102.87)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b77857f8-d793-404a-b9ae-a82c1bc32916")
+	)
+	(junction
 		(at 114.3 77.47)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3024,6 +3053,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c92f6591-5939-4f33-a12f-8b8e7105190f")
+	)
+	(junction
+		(at 93.98 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cc8f24fd-6a27-407b-8ae3-09028588f7d3")
 	)
 	(junction
 		(at 139.7 115.57)
@@ -3079,7 +3114,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 36.83) (xy 152.4 39.37)
+			(xy 156.21 35.56) (xy 156.21 39.37)
 		)
 		(stroke
 			(width 0)
@@ -3179,13 +3214,23 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 53.34) (xy 153.67 55.88)
+			(xy 153.67 53.34) (xy 153.67 57.15)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "1debfa44-b3e2-479f-a69b-5eb3b390f49d")
+	)
+	(wire
+		(pts
+			(xy 156.21 87.63) (xy 156.21 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e03bac2-2731-4576-bdbf-51d95542d9bf")
 	)
 	(wire
 		(pts
@@ -3219,7 +3264,7 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 99.06) (xy 156.21 115.57)
+			(xy 156.21 106.68) (xy 156.21 115.57)
 		)
 		(stroke
 			(width 0)
@@ -3276,6 +3321,16 @@
 			(type default)
 		)
 		(uuid "2a950dda-2627-452c-a3a9-deed12c7c3d4")
+	)
+	(wire
+		(pts
+			(xy 166.37 90.17) (xy 171.45 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d825f06-e479-49ca-964e-1f87061548ed")
 	)
 	(wire
 		(pts
@@ -3359,7 +3414,7 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 115.57) (xy 156.21 115.57)
+			(xy 139.7 115.57) (xy 166.37 115.57)
 		)
 		(stroke
 			(width 0)
@@ -3459,13 +3514,13 @@
 	)
 	(wire
 		(pts
-			(xy 229.87 53.34) (xy 236.22 53.34)
+			(xy 166.37 97.79) (xy 166.37 115.57)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6a81f767-73a8-4434-944a-d0df91c530c5")
+		(uuid "6aab6c53-1d77-4e6b-b485-908f4bb4a516")
 	)
 	(wire
 		(pts
@@ -3516,6 +3571,16 @@
 			(type default)
 		)
 		(uuid "76447a51-43b0-47e6-a018-07bf934550d4")
+	)
+	(wire
+		(pts
+			(xy 171.45 102.87) (xy 171.45 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7821725e-d245-4b9f-9593-a358f04df122")
 	)
 	(wire
 		(pts
@@ -3679,7 +3744,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 77.47) (xy 93.98 82.55)
+			(xy 93.98 77.47) (xy 93.98 81.28)
 		)
 		(stroke
 			(width 0)
@@ -3729,7 +3794,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 102.87) (xy 195.58 102.87)
+			(xy 160.02 102.87) (xy 171.45 102.87)
 		)
 		(stroke
 			(width 0)
@@ -3829,16 +3894,6 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 95.25) (xy 171.45 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c0619ef9-6be3-4dc5-a451-2a6e122909f2")
-	)
-	(wire
-		(pts
 			(xy 38.1 60.96) (xy 45.72 60.96)
 		)
 		(stroke
@@ -3869,16 +3924,6 @@
 	)
 	(wire
 		(pts
-			(xy 156.21 87.63) (xy 156.21 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c6af3f9e-f24f-4195-b2bf-f4ffe1da026b")
-	)
-	(wire
-		(pts
 			(xy 68.58 83.82) (xy 68.58 86.36)
 		)
 		(stroke
@@ -3889,16 +3934,6 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 53.34) (xy 222.25 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ca6a20b6-85c3-4b29-ac54-01858adb7610")
-	)
-	(wire
-		(pts
 			(xy 162.56 53.34) (xy 200.66 53.34)
 		)
 		(stroke
@@ -3906,6 +3941,16 @@
 			(type default)
 		)
 		(uuid "cb0d8aa0-d699-4775-9981-fd320b6bc7dc")
+	)
+	(wire
+		(pts
+			(xy 93.98 81.28) (xy 93.98 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd21ae8d-ad67-4f95-9763-8efd0990ef6c")
 	)
 	(wire
 		(pts
@@ -3929,7 +3974,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 115.57) (xy 156.21 115.57)
+			(xy 195.58 115.57) (xy 166.37 115.57)
 		)
 		(stroke
 			(width 0)
@@ -3976,6 +4021,16 @@
 			(type default)
 		)
 		(uuid "dab538d4-08cd-4c0d-af7e-6c93b84b0d5e")
+	)
+	(wire
+		(pts
+			(xy 156.21 39.37) (xy 162.56 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dde9fcaa-0fdc-4530-b27d-7395713744c6")
 	)
 	(wire
 		(pts
@@ -4029,7 +4084,7 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 39.37) (xy 152.4 39.37)
+			(xy 143.51 39.37) (xy 156.21 39.37)
 		)
 		(stroke
 			(width 0)
@@ -4079,17 +4134,7 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 95.25) (xy 167.64 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ed8f5245-f6e2-4250-84fd-92cf4d8dc430")
-	)
-	(wire
-		(pts
-			(xy 85.09 77.47) (xy 93.98 77.47)
+			(xy 85.09 81.28) (xy 93.98 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4149,13 +4194,13 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 39.37) (xy 162.56 39.37)
+			(xy 171.45 102.87) (xy 195.58 102.87)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "fb2e27bd-abd9-436d-99f1-ff108d0bcf58")
+		(uuid "fb2abc76-5859-4d4a-a55a-e27632f117d5")
 	)
 	(label "+5V"
 		(at 156.21 73.66 0)
@@ -4168,10 +4213,11 @@
 		(uuid "09e4b52d-1cfa-4dc9-b6c4-f72cf65943ab")
 	)
 	(label "U1 FEEDBACK"
-		(at 152.4 36.83 0)
+		(at 156.21 35.56 0)
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 254 0 0 1)
 			)
 			(justify left bottom)
 		)
@@ -4182,6 +4228,7 @@
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 253 0 0 1)
 			)
 			(justify left bottom)
 		)
@@ -4198,7 +4245,7 @@
 		(uuid "2cb9f583-6d55-4e13-8407-6c80f41e7854")
 	)
 	(label "GND"
-		(at 153.67 55.88 0)
+		(at 153.67 57.15 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4222,6 +4269,7 @@
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 251 0 0 1)
 			)
 			(justify left bottom)
 		)
@@ -4288,16 +4336,6 @@
 		(uuid "6a5f24ad-9eb2-4bd4-b37e-04ef2aeabad8")
 	)
 	(label "OUT -"
-		(at 236.22 53.34 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "79672594-c6bd-47e9-8c5d-c3a19edc701f")
-	)
-	(label "OUT -"
 		(at 251.46 54.61 0)
 		(effects
 			(font
@@ -4342,6 +4380,7 @@
 		(effects
 			(font
 				(size 1.27 1.27)
+				(color 252 0 0 1)
 			)
 			(justify left bottom)
 		)
@@ -4368,7 +4407,7 @@
 		(uuid "eb45e785-6c5e-47ec-abbf-001576ac19e9")
 	)
 	(label "U4 FEEDBACK"
-		(at 85.09 77.47 0)
+		(at 85.09 81.28 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5431,7 +5470,7 @@
 		(dnp no)
 		(uuid "6397a4b6-d453-4e55-94f2-3f65422d1216")
 		(property "Reference" "B1"
-			(at 190.754 70.358 90)
+			(at 183.642 70.866 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5442,7 +5481,7 @@
 			)
 		)
 		(property "Value" "LED"
-			(at 191.516 67.818 90)
+			(at 184.658 68.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7034,7 +7073,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Potentiometer_Trim")
-		(at 156.21 95.25 0)
+		(at 156.21 102.87 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7044,7 +7083,7 @@
 		(dnp no)
 		(uuid "c7d5c3b6-6792-48b5-a8da-e22b9c50d931")
 		(property "Reference" "SW3"
-			(at 149.86 93.472 0)
+			(at 149.86 101.092 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7055,7 +7094,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 150.114 96.012 0)
+			(at 150.114 103.632 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7066,7 +7105,7 @@
 			)
 		)
 		(property "Footprint" "Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical"
-			(at 156.21 95.25 0)
+			(at 156.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7077,7 +7116,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 156.21 95.25 0)
+			(at 156.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7088,7 +7127,7 @@
 			)
 		)
 		(property "Description" "Trim-potentiometer"
-			(at 156.21 95.25 0)
+			(at 156.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7099,7 +7138,7 @@
 			)
 		)
 		(property "Sim.Device" "R"
-			(at 156.21 95.25 0)
+			(at 156.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7110,7 +7149,7 @@
 			)
 		)
 		(property "Sim.Type" "POT"
-			(at 156.21 95.25 0)
+			(at 156.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7121,7 +7160,7 @@
 			)
 		)
 		(property "Sim.Pins" "1=r0 2=wiper 3=r1"
-			(at 156.21 95.25 0)
+			(at 156.21 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7232,7 +7271,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 226.06 53.34 270)
+		(at 166.37 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7242,7 +7281,7 @@
 		(dnp no)
 		(uuid "d56ee4bc-b6a1-4414-b938-587a2736677d")
 		(property "Reference" "R9"
-			(at 227.33 55.88 0)
+			(at 161.798 92.456 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7253,7 +7292,7 @@
 			)
 		)
 		(property "Value" "0.015"
-			(at 224.79 55.88 0)
+			(at 159.512 94.996 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7264,7 +7303,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 226.06 53.34 0)
+			(at 166.37 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7275,7 +7314,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 53.34 0)
+			(at 166.37 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7286,7 +7325,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 226.06 53.34 0)
+			(at 166.37 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
